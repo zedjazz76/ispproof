@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISPProof Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #1b2430; max-width: 780px; margin: 40px auto; padding: 0 20px; }
+  h1, h2 { color: #0f172a; }
+  a { color: #1d4ed8; }
+  .notice { background: #eff6ff; border-left: 4px solid #1d4ed8; padding: 14px 16px; border-radius: 6px; margin: 18px 0; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<h1>ISPProof Privacy Policy</h1>
+<p><strong>Effective date:</strong> December 25, 2026</p>
+<p>ISPProof is a local-first Windows desktop application. It is designed so that your data stays on your own computer.</p>
+
+<h2>What ISPProof stores, and where</h2>
+<p>ISPProof stores the broadband label details you enter, measurements, outage checks, verdicts, a record of test data used, and settings in a local SQLite database file on your PC (<code>%LOCALAPPDATA%\ISPProof\ispproof.db</code>). Anonymized Reality Cards and drafts are written as files on your PC, in your Documents folder or the folder you choose.</p>
+<p>ISPProof has no accounts and no servers of its own. It sends no telemetry, analytics, crash reports, advertising identifiers, or usage statistics. It does not check for updates and does not sync to any cloud service.</p>
+
+<h2>Network connections</h2>
+<p>ISPProof only connects to destinations on a strict deny-by-default allowlist:</p>
+<ul>
+  <li>your own computer (loopback) and your home router (the default gateway), for local checks and router reachability probes;</li>
+  <li>a test server on your home network (a private LAN address), if you use the CLI against a local lab server;</li>
+  <li>Measurement Lab (M-Lab) Locate API v2 (<code>locate.measurementlab.net</code>) and the encrypted <code>wss://</code> ndt7 measurement server it assigns for that test session, <strong>only if you explicitly opt in</strong>.</li>
+</ul>
+<p>Any other destination is refused.</p>
+
+<h2>If you opt in to Measurement Lab (M-Lab)</h2>
+<div class="notice">
+  <p>Measurement Lab (M-Lab) is a public, open-data internet measurement platform. Every ndt7 test run against M-Lab is retained indefinitely and <strong>published openly in the public domain under CC0</strong> for public internet research. Published test records include <strong>your public IP address</strong>, the test timestamp, and the measured network performance data.</p>
+  <p>M-Lab's privacy policy applies to data it receives: <a href="https://www.measurementlab.net/privacy/">https://www.measurementlab.net/privacy/</a> · <a href="https://www.measurementlab.net/aup/">M-Lab Acceptable Use Policy</a></p>
+</div>
+<p>M-Lab is <strong>off by default</strong>. ISPProof displays this disclosure on first run and never contacts M-Lab unless you explicitly click "Allow" (or opt in via CLI). Automated background M-Lab tests are capped at <strong>4 per day at randomized times</strong>; interactive "Check Now" tests are rate-limited and capped well within M-Lab's daily limits. You can turn M-Lab off at any time in Settings.</p>
+
+<h2>Sharing</h2>
+<p>Reality Cards and drafts are created only when you click to generate them, and they stay on your PC. Cards are anonymized by default: public IP address, IPv6 address, MAC address, street address, account number, computer name, gateway IP, and Wi-Fi network name (SSID) are removed. Nothing is shared unless you choose to share it yourself.</p>
+<p>Drafts are only drafts. ISPProof never sends, files, or submits a draft, and never contacts your ISP, the FCC, or anyone else.</p>
+
+<h2>Purchases</h2>
+<p>If you buy ISPProof from Gumroad or the Microsoft Store, that store handles payment and your purchase details under its own privacy policy. ISPProof itself does not receive or store payment information, and it does not contact the store.</p>
+
+<h2>Your choices &amp; contact</h2>
+<p>You can delete your data at any time by uninstalling ISPProof and deleting <code>%LOCALAPPDATA%\ISPProof</code> along with any cards or drafts you created.</p>
+<p>Questions: zedjazz76+ispproof@gmail.com · <a href="index.html">Back to ISPProof</a></p>
+</body>
+</html>
