@@ -30,6 +30,17 @@
 </ul>
 <p>Any other destination is refused.</p>
 
+<h2>Phone access (optional, off by default)</h2>
+<p>If you turn on <strong>Phone access</strong> in Settings, ISPProof runs a small web server on your PC that shows a read-only dashboard in your phone's browser. It is off unless you turn it on. When it is on:</p>
+<ul>
+  <li>The server listens only on your PC's private home-network (LAN) address. It never listens on a public address, and it refuses any request that does not come from a private, link-local, or loopback address.</li>
+  <li>A phone must first scan the QR code shown in ISPProof. The QR code carries a random 256-bit pairing code. The first visit opens the phone page directly, and the code is stored in an HttpOnly, SameSite=Lax cookie. The phone page also keeps the code in that browser's own storage and sends it with its requests, so pairing still works if a mobile browser does not keep the cookie. The code is removed from the address bar. <strong>Reset pairing</strong> creates a new code and disconnects every phone paired before.</li>
+  <li>The phone view is read-only. It cannot change settings, run internet speed tests, or create drafts. It shows the same anonymized information as the dashboard and the Reality Card, and it does not show IP addresses, Wi-Fi network names, or computer names.</li>
+  <li><strong>Test this room</strong> moves about 3 MB between your phone and your PC over your home Wi-Fi. It does not use the internet and does not use any M-Lab tests.</li>
+  <li>Nothing from the phone view is sent to ISPProof's maker, to a cloud service, or to anyone else.</li>
+</ul>
+<p><strong>Plain HTTP on your home network:</strong> the phone page uses ordinary HTTP, not HTTPS, because a PC on a home network has no trusted certificate and a browser would show security warnings for a self-signed one. Traffic between your phone and PC is therefore not encrypted. Someone who can already capture traffic on your own Wi-Fi (for example, someone who knows your Wi-Fi password) could see the dashboard data and the pairing cookie. Use a password-protected Wi-Fi network (WPA2 or WPA3), do not turn on Phone access on public or shared networks, and use <strong>Reset pairing</strong> if you think someone else paired a device. The Windows firewall rule for Phone access, when present, allows connections only on the Private network profile and only from your local subnet.</p>
+
 <h2>If you opt in to Measurement Lab (M-Lab)</h2>
 <div class="notice">
   <p>Measurement Lab (M-Lab) is a public, open-data internet measurement platform. Every ndt7 test run against M-Lab is retained indefinitely and <strong>published openly in the public domain under CC0</strong> for public internet research. Published test records include <strong>your public IP address</strong>, the test timestamp, and the measured network performance data.</p>
