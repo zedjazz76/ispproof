@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "released": "2026-12-26",
+  "notes": "Opt-in LAN phone dashboard, Test this room Wi-Fi check, faster FCC label setup, close-to-tray, and Windows startup option. Fixes reopening ISPProof from the system tray and adds a manual Check for updates button in Settings.",
+  "download_url": "https://zedjazz.gumroad.com/l/ispproof"
+}

@@ -14,21 +14,26 @@
 </head>
 <body>
 <h1>ISPProof Privacy Policy</h1>
-<p><strong>Effective date:</strong> December 25, 2026</p>
+<p><strong>Effective date:</strong> December 26, 2026</p>
 <p>ISPProof is a local-first Windows desktop application. It is designed so that your data stays on your own computer.</p>
 
 <h2>What ISPProof stores, and where</h2>
 <p>ISPProof stores the broadband label details you enter, measurements, outage checks, verdicts, a record of test data used, and settings in a local SQLite database file on your PC (<code>%LOCALAPPDATA%\ISPProof\ispproof.db</code>). Anonymized Reality Cards and drafts are written as files on your PC, in your Documents folder or the folder you choose.</p>
-<p>ISPProof has no accounts and no servers of its own. It sends no telemetry, analytics, crash reports, advertising identifiers, or usage statistics. It does not check for updates and does not sync to any cloud service.</p>
+<p>ISPProof has no accounts and no servers of its own. It sends no telemetry, analytics, crash reports, advertising identifiers, or usage statistics. It checks for updates only when you click <strong>Check for updates</strong> in Settings, and it does not sync to any cloud service.</p>
 
 <h2>Network connections</h2>
 <p>ISPProof only connects to destinations on a strict deny-by-default allowlist:</p>
 <ul>
   <li>your own computer (loopback) and your home router (the default gateway), for local checks and router reachability probes;</li>
   <li>a test server on your home network (a private LAN address), if you use the CLI against a local lab server;</li>
+  <li>the ISPProof website on GitHub Pages (<code>https://zedjazz76.github.io/ispproof/version.json</code>), <strong>only when you click Check for updates</strong> in Settings;</li>
   <li>Measurement Lab (M-Lab) Locate API v2 (<code>locate.measurementlab.net</code>) and the encrypted <code>wss://</code> ndt7 measurement server it assigns for that test session, <strong>only if you explicitly opt in</strong>.</li>
 </ul>
 <p>Any other destination is refused.</p>
+
+<h2>Check for updates (optional)</h2>
+<p>The optional <strong>Check for updates</strong> button in Settings runs only when you click it. Each click makes a single read-only HTTPS request to <code>https://zedjazz76.github.io/ispproof/version.json</code> to read the latest version number, release notes, and download page. ISPProof sends no personal or device data, identifiers, or cookies with this request. It never checks for updates automatically in the background.</p>
+<p>As with any web request, GitHub Pages necessarily receives your IP address in order to respond. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. ISPProof does not download or install updates itself. If you choose <strong>Open download page</strong>, the download page opens in your default browser.</p>
 
 <h2>Phone access (optional, off by default)</h2>
 <p>If you turn on <strong>Phone access</strong> in Settings, ISPProof runs a small web server on your PC that shows a read-only dashboard in your phone's browser. It is off unless you turn it on. When it is on:</p>
